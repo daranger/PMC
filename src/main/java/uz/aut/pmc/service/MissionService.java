@@ -4,23 +4,30 @@ import uz.aut.pmc.config.AppConfig;
 import uz.aut.pmc.model.Department;
 import uz.aut.pmc.model.Transport;
 import uz.aut.pmc.repository.TransportRepository;
+import uz.aut.pmc.security.User;
 
 import java.util.List;
 
-public class MissonService {
+public class MissionService {
 
     private TransportRepository repository = new TransportRepository();
     private AppConfig config = new AppConfig();
 
-    public void starMission() {
-
-        Department department = config.loadDepartment();
-        analyzeDepartment(department);
-
+    public void initTransports() {
         List<Transport> transports = config.loadTransports();
         for (Transport t : transports) {
             repository.save(t);
         }
+    }
+
+    public void startMission(User user) {
+
+        if (!user.getRole().canCreateMission()) {
+            throw new RuntimeException("Only commander can start mission");
+        }
+
+        Department department = config.loadDepartment();
+        analyzeDepartment(department);
 
         System.out.println("All transports:");
         for (Transport t : repository.findAll()) {
@@ -67,7 +74,7 @@ public class MissonService {
         }
 
         if (dept.getFuelConsumption() > AppConfig.HIGH_FUEL_CONSUMPTION) {
-            if (dept.getVehiclesAssigned() > AppConfig.MIN_VEHICLES_HEAVY_USAGE) {
+            if (dept.getVehicleAssigned() > AppConfig.MIN_VEHICLES_HEAVY_USAGE) {
                 System.out.println("Heavy transport usage.");
             }
         }
@@ -129,9 +136,9 @@ public class MissonService {
     }
 
     public void printAllTransports() {
-        if (repository.findAll().isEmpty()){
-            System.out.println("No transports available. Start mission first.");
-        return;
+        if (repository.findAll().isEmpty()) {
+            System.out.println("No transports available.");
+            return;
         }
         System.out.println("\nAll transports:");
         for (Transport t : repository.findAll()) {

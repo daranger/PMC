@@ -116,3 +116,53 @@ This structure mimics real-world Spring Boot applications.
 ## ✅ Result
 
 This project is not only a functional console application but also a demonstration of proper software architecture and clean code principles.
+
+
+## 🆕 UPDATE — 08.02.2026 — Security, Authentication & Architecture Upgrade
+
+In this update, the project was significantly improved by introducing a basic security layer, role-based access, and aligning parts of the implementation with OWASP and NIST security recommendations.
+
+### 🔐 Authentication & Authorization
+
+- Added AuthController for user authentication
+- Implemented User model with roles
+- Role-based access to mission actions
+- Login flow before accessing the system
+
+### 🛡️ Password Security (OWASP / NIST inspired)
+
+The password handling approach was redesigned according to widely accepted security practices:
+
+- Password hashing (no plain text storage)
+- Use of Salt for each password
+- Use of Pepper stored outside the code
+- Hash comparison during authentication
+
+Security practices were inspired by:
+- OWASP recommendations for password storage
+- NIST digital identity guidelines
+
+### 🌱 Environment Variables
+
+Sensitive values such as Pepper and security parameters are not hardcoded.
+
+They are loaded using environment variables, demonstrating separation of configuration from source code and improving security design.
+
+### 🧠 Architectural Improvements
+
+- Introduced Dependency Injection between Main, MissionController, and MissionService
+- Ensured that only one instance of MissionService exists across the application
+- Fixed repository initialization issue (initTransports() now affects the correct service instance)
+- Strengthened layered architecture to be closer to real Spring-style design
+
+### 🧩 OOP & Design Reinforcement
+
+This update also strengthened:
+
+- Encapsulation in security and model classes
+- Abstraction between authentication, controller, and service layers
+- Proper responsibility separation between components
+
+---
+
+This update moved the project from a simple console application to a system that demonstrates real-world architectural thinking, security awareness, and professional OOP design.

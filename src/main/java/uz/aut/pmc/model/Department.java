@@ -16,7 +16,7 @@ public class Department {
     private boolean emergencyMode;
     private String location;
     private long communicationCode;
-    private float trainingsHours;
+    private float trainingHours;
     private int vehicleAssigned;
     private String operatingSystem;
     private double riskFactor;
@@ -38,7 +38,7 @@ public class Department {
         emergencyMode = false;
         location = "Sector 7";
         communicationCode = 99887766L;
-        trainingsHours = 250.5f;
+        trainingHours = 250.5f;
         vehicleAssigned = 12;
         operatingSystem = "Linux";
         riskFactor = 0.65;
@@ -49,8 +49,8 @@ public class Department {
         return active;
     }
 
-    public int getBudget() {
-        return (int) budget;
+    public double getBudget() {
+        return budget;
     }
 
     public int getStaffCount() {
@@ -86,16 +86,13 @@ public class Department {
     }
 
     public float getTrainingHours() {
-        return trainingsHours;
+        return trainingHours;
     }
 
     public double getFuelConsumption() {
         return fuelConsumption;
     }
 
-    public int getVehiclesAssigned() {
-        return (int) equipmentCount;
-    }
 
     public int getMissionsCompleted() {
         return missionsCompleted;

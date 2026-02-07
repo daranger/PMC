@@ -19,15 +19,23 @@ package uz.aut.pmc.controller;
 
 
 import uz.aut.pmc.config.AppConfig;
-import uz.aut.pmc.service.MissonService;
+import uz.aut.pmc.security.User;
+import uz.aut.pmc.service.MissionService;
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
 
-        MissonService service = new MissonService();
+        AuthController authController = new AuthController();
+        User currentUser = authController.authenticate();
+
+
         Scanner scanner = new Scanner(System.in);
+
+        MissionService service = new MissionService();
+        MissionController missionController = new MissionController(service);
+        missionController.init();
 
         int choice;
 
@@ -37,7 +45,7 @@ public class Main {
             choice = scanner.nextInt();
             switch (choice) {
                 case 1:
-                    service.starMission();
+                    missionController.startMission(currentUser);
                     break;
                 case 2:
                     service.printAllTransports();
