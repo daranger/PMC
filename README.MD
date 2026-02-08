@@ -14,7 +14,7 @@
 
 ## 📌 Project Description
 
-PMC (Mission Control System) is a Java console application built using a **layered architecture similar to Spring style**.
+PMC (Private Military Company) is a Java console application built using a **layered architecture similar to Spring style**.
 
 The project demonstrates practical usage of:
 
@@ -46,7 +46,7 @@ config (used by service)
 | repository | Data storage and retrieval |
 | model | Entities and variables |
 | config | Constants and initial data |
-
+| security   | Authentication, roles, password handling, environment variables |
 ---
 
 ## ▶️ How to Run
