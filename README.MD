@@ -14,7 +14,7 @@
 
 ## 📌 Project Description
 
-PMC (Private Military Company) is a Java console application built using a **layered architecture similar to Spring style**.
+PMC [Private M. Co.] (Mission Control System) is a Java console application built using a **layered architecture similar to Spring style**.
 
 The project demonstrates practical usage of:
 
@@ -33,10 +33,10 @@ The project demonstrates practical usage of:
 ## 🧱 Project Architecture (Spring-style layered)
 
 ```
-controller  →  service  →  repository
-                     ↓
-                    model
-config (used by service)
+main → controller → service → repository
+                    ↓
+                   model
+config & security (used by service)
 ```
 
 | Layer | Responsibility |
@@ -100,6 +100,7 @@ The project follows **clean layered architecture**, where:
 - Repository handles storage
 - Model represents entities
 - Config holds constants and initial setup
+- Security manages authentication, roles, and password handling using environment variables
 
 This structure mimics real-world Spring Boot applications.
 
@@ -110,6 +111,10 @@ This structure mimics real-world Spring Boot applications.
 - Java
 - Gradle
 - Layered Architecture
+- Object-Oriented Programming (OOP)
+- Console-based UI (Scanner, switch-case)
+- Environment Variables for secure configuration
+- Basic Security practices inspired by OWASP and NIST
 
 ---
 

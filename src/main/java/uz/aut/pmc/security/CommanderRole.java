@@ -5,12 +5,4 @@ public class CommanderRole extends Role {
     public boolean canCreateMission() {
         return true;
     }
-    @Override
-    public boolean canDeleteMission() {
-        return true;
-    }
-    @Override
-    public boolean canViewStatistics() {
-        return true;
-    }
 }

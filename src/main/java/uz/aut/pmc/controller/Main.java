@@ -1,27 +1,8 @@
-/*
- * Project: PMC – Mission Control System
- * Course: Software Engineering
- * Instructor: Dr. Shirin
- *
- * Team Members (Developers):
- * - Khondamir Ar*****
- * - Leonard Br*****
- * - Alisher Ka*******
- * - Roman Mo******
- *
- * Description:
- * This project is built using layered architecture similar to Spring style.
- * It demonstrates usage of variables, constants, conditional statements,
- * loops, methods, static configuration, recursion, and user interaction.
- */
-
 package uz.aut.pmc.controller;
-
 
 import uz.aut.pmc.config.AppConfig;
 import uz.aut.pmc.security.User;
 import uz.aut.pmc.service.MissionService;
-
 import java.util.Scanner;
 
 public class Main {
@@ -29,7 +10,6 @@ public class Main {
 
         AuthController authController = new AuthController();
         User currentUser = authController.authenticate();
-
 
         Scanner scanner = new Scanner(System.in);
 

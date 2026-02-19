@@ -10,9 +10,9 @@ public class PasswordUtils {
     private static final int ITERATIONS = 65536;
     private static final int KEY_LENGTH = 256;
 
-    public static byte[] generateSalt() throws Exception {
+    public static byte[] generateSalt() {
         SecureRandom random = new SecureRandom();
-        byte[] salt = new byte[16];
+        byte[] salt = new byte[16]; //128 bits
         random.nextBytes(salt);
         return salt;
     }

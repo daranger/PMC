@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class TransportRepository {
-    private List<Transport> storage = new ArrayList<>();
+    private final List<Transport> storage = new ArrayList<>();
 
     public void save(Transport transport) {
         storage.add(transport);

@@ -8,18 +8,21 @@ import java.util.List;
 
 public class AppConfig {
 
-    public static final String PMC_CONTROL_PANEL = "\nMission Control Menu\n" +
-            "1 - Start mission\n" +
-            "2 - Show all transports\n" +
-            "3 - Process transports\n" +
-            "4 - Analyze department\n" +
-            "5 - Calculate total speed\n" +
-            "0 - Exit\n\n";
+    public static final String PMC_CONTROL_PANEL = """
+            
+            Mission Control Menu
+            1 - Start mission
+            2 - Show all transports
+            3 - Process transports
+            4 - Analyze department
+            5 - Calculate total speed
+            0 - Exit
+            
+            """;
 
     public static final double MIN_BUDGET = 100000;
     public static final double HIGH_RISK = 0.8;
     public static final double HIGH_RISK_RATE = 85;
-    public static final long SECURE_COMM_CODE = 900000000L;
     public static final short MAX_STAFF_THRESHOLD = 40;
     public static final int MIN_VEHICLES_FOR_NIGHT_SHIFT = 5;
     public static final double TOP_BUDGET_THRESHOLD = 300000;
@@ -39,6 +42,7 @@ public class AppConfig {
         transports.add(new Transport("Helicopter", 250));
         transports.add(new Transport("Jeep", 120));
         transports.add(new Transport("Boat", 80));
+        transports.add(new Transport("Truck", 100));
         return transports;
     }
 
