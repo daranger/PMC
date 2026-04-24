@@ -1,5 +1,8 @@
 package uz.aut.pmc.security;
 
+import uz.aut.pmc.security.ability.MissionCommand;
+import uz.aut.pmc.security.role.Role;
+
 public class User {
     private String username;
     private byte[] salt;
