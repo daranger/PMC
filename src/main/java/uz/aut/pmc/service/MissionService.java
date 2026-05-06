@@ -14,41 +14,6 @@ public class MissionService {
     private TransportRepository repository = new TransportRepository();
     private AppConfig config = new AppConfig();
 
-    public void startMission(User user) {
-        if (!(user.getRole() instanceof MissionCommand)) {
-            throw new RuntimeException("Only commander can start mission");
-        }
-        MissionCommand commander = (MissionCommand) user.getRole();
-        commander.canCreateMission();
-    }
-    public void initTransports() {
-        List<Transport> transports = config.loadTransports();
-        for (Transport t : transports) {
-            repository.save(t);
-        }
-<<<<<<< HEAD
-    }
-
-    public void startMission(User user) {
-
-        if (!user.getRole().canCreateMission()) {
-            throw new RuntimeException("Only commander can start mission");
-        }
-
-        SecurityDepartment department = config.loadDepartment();
-=======
-        Department department = config.loadDepartment();
->>>>>>> 167934b1ac419a84ace62bfb1b3228cdf2511aae
-        analyzeDepartment(department);
-
-        System.out.println("All transports:");
-        for (Transport t : repository.findAll()) {
-            System.out.println(t);
-        }
-        processTransports();
-        int totalSpeed = calculateTotalSpeed(0, 0);
-        System.out.println("Total speed of all transports (recursion): " + totalSpeed);
-    }
 
     public void analyzeDepartment(SecurityDepartment d) {
         if (d.isActive() && d.getBudget() > AppConfig.MIN_BUDGET) {
