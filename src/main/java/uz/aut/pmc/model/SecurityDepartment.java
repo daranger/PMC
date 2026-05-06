@@ -1,6 +1,6 @@
 package uz.aut.pmc.model;
 
-public class Department {
+public class SecurityDepartment {
     private int departmentId;
     private String departmentName;
     private double budget;
@@ -22,7 +22,7 @@ public class Department {
     private double riskFactor;
     private boolean nightShiftAvailable;
 
-    public Department() {
+    public SecurityDepartment() {
         departmentId = 101;
         departmentName = "Security Department";
         budget = 500000.75;

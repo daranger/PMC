@@ -5,4 +5,7 @@ public class OperatorRole extends Role {
     public boolean canCreateMission() {
         return false;
     }
+    public String getRoleName() {
+        return "OPERATOR";
+    }
 }

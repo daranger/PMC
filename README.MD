@@ -56,7 +56,7 @@ config & security (used by service)
 3. Run:
 
 ```
-uz.aut.pmc.controller.Main
+uz.aut.pmc.controller.MainController
 ```
 
 Or via terminal:

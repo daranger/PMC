@@ -1,13 +1,31 @@
 plugins {
-    id("java")
-    id("application")
+    java
+    application
+    id("org.openjfx.javafxplugin") version "0.1.0"
 }
 
 group = "uz.aut.pmc"
-version = "1.0-SNAPSHOT"
+version = "1.0"
 
 repositories {
     mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
+
+javafx {
+    version = "23"
+    modules = listOf("javafx.controls", "javafx.fxml", "javafx.graphics", "javafx.media")
+}
+
+
+application {
+    mainClass.set("uz.aut.pmc.controller.MainController")
 }
 
 dependencies {
@@ -18,9 +36,4 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
-}
-
-tasks.named<JavaExec>("run") {
-    mainClass.set("uz.aut.pmc.controller.Main")
-    standardInput = System.`in`
 }

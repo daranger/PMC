@@ -5,4 +5,7 @@ public class CommanderRole extends Role {
     public boolean canCreateMission() {
         return true;
     }
+    public String getRoleName() {
+        return "COMMANDER";
+    }
 }

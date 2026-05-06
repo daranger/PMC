@@ -1,24 +1,12 @@
 package uz.aut.pmc.config;
 
-import uz.aut.pmc.model.Department;
+import uz.aut.pmc.model.SecurityDepartment;
 import uz.aut.pmc.model.Transport;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class AppConfig {
-
-    public static final String PMC_CONTROL_PANEL = """
-            
-            Mission Control Menu
-            1 - Start mission
-            2 - Show all transports
-            3 - Process transports
-            4 - Analyze department
-            5 - Calculate total speed
-            0 - Exit
-            
-            """;
 
     public static final double MIN_BUDGET = 100000;
     public static final double HIGH_RISK = 0.8;
@@ -46,7 +34,7 @@ public class AppConfig {
         return transports;
     }
 
-    public Department loadDepartment() {
-        return new Department();
+    public SecurityDepartment loadDepartment() {
+        return new SecurityDepartment();
     }
 }
