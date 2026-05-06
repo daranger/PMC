@@ -77,6 +77,16 @@ Or via terminal:
 | Step 6 | Methods, static config, recursion |
 | Step 7 | Scanner, switch-case menu in controller |
 
+This project successfully fulfills all requirements across the following steps (2nd semester):
+
+| Step | Requirement | Implementation in PMC |
+|---|---|---|
+| **Step 1** | **Basics & Logic** | Complex use of variables, constants, and nested loops for transport management. |
+| **Step 2** | **OOP Principles** | Inheritance and polymorphism implemented via the `Role` hierarchy (`CommanderRole`, `OperatorRole`). |
+| **Step 3** | **Exception Handling** | A robust diagnostic system in `MissionScene` using 4 distinct `try-catch` blocks and a `finally` block for recovery. |
+| **Step 4** | **GUI Development** | Full migration to **JavaFX 23** with custom CSS styling and `Timeline` animations. |
+| **Step 5** | **Modular Design** | Strict package organization (`uz.aut.pmc.*`) and clean cross-package dependency management. |
+
 ---
 
 ## ⚙️ Configuration
@@ -127,6 +137,12 @@ This project is not only a functional console application but also a demonstrati
 
 In this update, the project was significantly improved by introducing a basic security layer, role-based access, and aligning parts of the implementation with OWASP and NIST security recommendations.
 
+## 🆕 Latest Major Updates (May 6, 2026)
+
+*   **JavaFX Migration**: The system now features a professional dark-themed graphical interface with ASCII-based mission animations.
+*   **System Resilience**: Added the `captureServiceLogs` feature, which uses `ByteArrayOutputStream` to safely intercept and display service logs in the UI while handling potential crashes.
+*   **Conflict Resolution**: Successfully synchronized complex merge conflicts in the security layer to preserve inheritance structures.
+* 
 ### 🔐 Authentication & Authorization
 
 - Added AuthController for user authentication

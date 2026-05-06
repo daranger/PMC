@@ -21,4 +21,7 @@ public class TacticalOfficer extends Role implements Combat {
     @Override
     public void retreatStrategy() {
     }
+    public String getRoleName() {
+        return "Tactical Officer";
+    }
 }

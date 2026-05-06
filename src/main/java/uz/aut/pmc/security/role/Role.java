@@ -1,6 +1,6 @@
 package uz.aut.pmc.security.role;
 
-public  class Role {
-
+public abstract   class Role {
+    public abstract String getRoleName();
 
 }

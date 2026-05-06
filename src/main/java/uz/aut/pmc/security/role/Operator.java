@@ -17,6 +17,8 @@ public class Operator extends Role implements Communication {
     public void activateDrone() {}
     @Override
     public void runDiagnostics() {}
-
+    public String getRoleName() {
+        return "Operator";
+    }
     }
 

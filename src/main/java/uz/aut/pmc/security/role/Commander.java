@@ -19,4 +19,9 @@ public class Commander extends Role implements MissionCommand {
     public void reviewMissionReport() {}
     @Override
     public void coordinateUnits() {}
+
+    @Override
+    public String getRoleName() {
+        return "COMMANDER";
+    }
 }

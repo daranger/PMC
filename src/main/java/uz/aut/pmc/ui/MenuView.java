@@ -62,7 +62,7 @@ public class MenuView {
 
         root.getChildren().addAll(label, subLabel, movingModeBtn, jitterModeBtn, leaderboardBtn, exitBtn);
 
-        if ("commander".equalsIgnoreCase(playerName)) {
+        if ("commander".equalsIgnoreCase(playerName) || "Roman".equalsIgnoreCase(playerName)) {
             Button backBtn = new Button("Back to Command Center");
             styleButton(backBtn);
             backBtn.setStyle("-fx-background-color: #3498db; -fx-text-fill: white;");

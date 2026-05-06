@@ -11,3 +11,6 @@ commander | Score: 52
 commander | Score: 69
 commander | Score: 59
 commander | Score: 52
+Roman | Score: 68
+Roman | Score: 65
+Roman | Score: 79

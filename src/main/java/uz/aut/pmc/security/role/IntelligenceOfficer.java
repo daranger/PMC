@@ -17,4 +17,7 @@ public class IntelligenceOfficer extends Role implements Intelligence {
     public void monitorTargets() {
 
     }
+    public String getRoleName() {
+        return "Intelligence Officer";
+    }
 }

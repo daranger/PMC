@@ -4,10 +4,6 @@ import uz.aut.pmc.config.AppConfig;
 import uz.aut.pmc.model.SecurityDepartment;
 import uz.aut.pmc.model.Transport;
 import uz.aut.pmc.repository.TransportRepository;
-import uz.aut.pmc.security.User;
-import uz.aut.pmc.security.ability.MissionCommand;
-
-import java.util.List;
 
 public class MissionService {
 
@@ -99,29 +95,4 @@ public class MissionService {
         }
     }
 
-    public int calculateTotalSpeed(int index, int total) {
-        if (index >= repository.findAll().size()) {
-            return total;
-        }
-        Transport current = repository.findAll().get(index);
-        total += current.getSpeed();
-
-        return calculateTotalSpeed(index + 1, total);
-    }
-
-    public void runDepartmentAnalysis() {
-        SecurityDepartment department = config.loadDepartment();
-        analyzeDepartment(department);
-    }
-
-    public void printAllTransports() {
-        if (repository.findAll().isEmpty()) {
-            System.out.println("No transports available.");
-            return;
-        }
-        System.out.println("\nAll transports:");
-        for (Transport t : repository.findAll()) {
-            System.out.println(t);
-        }
-    }
 }
