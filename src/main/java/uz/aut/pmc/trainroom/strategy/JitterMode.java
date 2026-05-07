@@ -6,7 +6,6 @@ import uz.aut.pmc.service.GameController;
 
 public class JitterMode implements GameStrategy {
     private final Weapon weapon;
-    private double time = 0;
 
     public JitterMode(Weapon weapon) {
         this.weapon = weapon;

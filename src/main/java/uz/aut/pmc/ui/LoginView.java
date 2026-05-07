@@ -5,6 +5,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import uz.aut.pmc.config.AppConfig;
 import uz.aut.pmc.controller.WindowManager;
 import uz.aut.pmc.security.AuthService;
 import uz.aut.pmc.security.User;
@@ -17,7 +18,7 @@ public class LoginView {
 
     public LoginView(Stage stage) {
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #2c3e50;");
+        root.setStyle("-fx-background-color: " + AppConfig.BACKGROUND_COLOR); //background color of main window
 
         Label title = new Label("PMC HAWK | SECURE LOGIN");
         stage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/target.png"))));
@@ -35,19 +36,19 @@ public class LoginView {
         loginBtn.setMinWidth(220);
         loginBtn.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;");
 
-        loginBtn.setOnAction(e -> {
+        loginBtn.setOnAction(event -> {
+
             String login = usernameField.getText().trim();
             String pass = passwordField.getText().trim();
 
-
-            User user = authService.login(login, pass);
-
-            if (user != null) {
+            try {
+                User user = authService.login(login, pass);
                 WindowManager.getInstance().handleAuthSuccess(user);
-            } else {
-                title.setText("ACCESS DENIED: RETRY");
+            } catch (Exception e) {
+                title.setText("ACCESS DENIED: " + e.getMessage().replace("java.lang.RuntimeException: ", ""));
                 title.setStyle("-fx-text-fill: #f1c40f; -fx-font-size: 16px;");
             }
+
         });
 
         usernameField.setOnAction(e -> loginBtn.fire());

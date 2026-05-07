@@ -8,7 +8,6 @@ import uz.aut.pmc.repository.TransportRepository;
 public class MissionService {
 
     private TransportRepository repository = new TransportRepository();
-    private AppConfig config = new AppConfig();
 
 
     public void analyzeDepartment(SecurityDepartment d) {

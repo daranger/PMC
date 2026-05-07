@@ -1,13 +1,13 @@
 package uz.aut.pmc.repository;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.*;
 
 public class StatsRepository {
 
@@ -28,29 +28,56 @@ public class StatsRepository {
     }
 
     public List<String> getTop5() {
-        try {
-            if (!Files.exists(Paths.get(FILE_NAME))) {
-                return new ArrayList<>();
+
+        List<String> result = new ArrayList<>();
+        File file = new File(FILE_NAME);
+
+        if (!file.exists()) {
+            return result;
+        }
+
+        Map<String, String> bestScores = new HashMap<>();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                if (!line.contains("Score:")) {
+                    continue;
+                }
+
+                String username = line.split("\\|")[0].trim();
+
+                if (!bestScores.containsKey(username)) {
+                    bestScores.put(username, line);
+                } else {
+
+                    String existing = bestScores.get(username);
+
+                    if (parseScore(line) > parseScore(existing)) {
+                        bestScores.put(username, line);
+                    }
+                }
             }
 
-            return Files.readAllLines(Paths.get(FILE_NAME))
-                    .stream()
-                    .filter(line -> line.contains("Score:"))
-                    .collect(Collectors.toMap(
-                            line -> line.split("\\|")[0].trim(),
-                            line -> line,
-                            (existing, replacement) ->
-                                    parseScore(replacement) > parseScore(existing) ? replacement : existing
-                    ))
-                    .values()
-                    .stream()
-                    .sorted(Comparator.comparingInt(this::parseScore).reversed())
-                    .limit(6)
-                    .collect(Collectors.toList());
+            List<String> scores = new ArrayList<>(bestScores.values());
+
+            scores.sort((a, b) -> Integer.compare(
+                    parseScore(b),
+                    parseScore(a)
+            ));
+
+            for (int i = 0; i < scores.size() && i < 5; i++) {
+                result.add(scores.get(i));
+            }
+
         } catch (IOException e) {
             e.printStackTrace();
-            return new ArrayList<>();
         }
+
+        return result;
     }
 
     private int parseScore(String line) {

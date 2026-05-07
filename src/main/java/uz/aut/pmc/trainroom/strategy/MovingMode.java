@@ -6,7 +6,7 @@ import uz.aut.pmc.trainroom.Glock;
 import uz.aut.pmc.service.GameController;
 
 public class MovingMode implements GameStrategy {
-    private double dx = 3.0;
+    private double dx = 3.0; // Initial speed
     private final Weapon weapon = new Glock();
 
     @Override
@@ -18,7 +18,7 @@ public class MovingMode implements GameStrategy {
         t.setLayoutX(t.getLayoutX() + dx);
 
         if (t.getLayoutX() > 600 || t.getLayoutX() < 0) {
-            dx *= -1;
+            dx *= -1; // Reverse direction
         }
     }
 

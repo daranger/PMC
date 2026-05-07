@@ -35,7 +35,7 @@ public class MissionScene {
     private void initUI() {
         root = new VBox(15);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #2c3e50; -fx-padding: 30;");
+        root.setStyle("-fx-background-color: "+AppConfig.BACKGROUND_COLOR+"; -fx-padding: 30;");
 
         Label title = new Label("STRATEGIC HUB | COMMANDER: " + user.getUsername().toUpperCase());
         title.setStyle("-fx-text-fill: #3498db; -fx-font-size: 20px; -fx-font-weight: bold;");
@@ -131,13 +131,14 @@ public class MissionScene {
         timeline.setOnFinished(e -> {
             logArea.appendText("\n\n> MISSION START SUCCESSFUL!");
             logArea.appendText("\n> CURRENT RISK: " + (dept.getRiskFactor() * 100) + "%");
+            logArea.appendText("\n> CURRENT BUDGET: $" + dept.getBudget());
         });
         timeline.play();
     }
 
     private void styleBtn(Button btn) {
         btn.setMinWidth(300);
-        btn.setStyle("-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-weight: bold;");
+        btn.setStyle(AppConfig.BTN_STYLE);
     }
 
     public VBox getView() {

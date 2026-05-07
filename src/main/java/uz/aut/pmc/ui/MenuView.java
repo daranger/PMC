@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import uz.aut.pmc.config.AppConfig;
 import uz.aut.pmc.security.User;
 import uz.aut.pmc.trainroom.Glock;
 import uz.aut.pmc.trainroom.strategy.MovingMode;
@@ -52,7 +53,7 @@ public class MenuView {
 
         Button leaderboardBtn = new Button("Leaderboard (TOP 5)");
         styleButton(leaderboardBtn);
-        leaderboardBtn.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: #2c3e50; -fx-font-weight: bold;");
+        leaderboardBtn.setStyle("-fx-background-color: #f1c40f; -fx-text-fill: "+ AppConfig.BACKGROUND_COLOR +"; -fx-font-weight: bold;");
         leaderboardBtn.setOnAction(e -> showLeaderboard());
 
         Button exitBtn = new Button("Exit");

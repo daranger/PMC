@@ -37,7 +37,7 @@ public class WindowManager {
 
     public void showLogin() {
         LoginView loginView = new LoginView(primaryStage);
-        Scene scene = new Scene(loginView.getRoot(), 800, 600); // Используем getRoot()
+        Scene scene = new Scene(loginView.getRoot(), 800, 600);
         primaryStage.setTitle("Hawk PMC | Secure Authentication");
         primaryStage.setScene(scene);
         primaryStage.show();

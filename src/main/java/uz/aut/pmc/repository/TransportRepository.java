@@ -6,10 +6,6 @@ import java.util.ArrayList;
 public class TransportRepository {
     private final List<Transport> storage = new ArrayList<>();
 
-    public void save(Transport transport) {
-        storage.add(transport);
-    }
-
     public List<Transport> findAll() {
         return storage;
     }

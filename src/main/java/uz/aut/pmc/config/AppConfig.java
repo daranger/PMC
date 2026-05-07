@@ -1,6 +1,4 @@
 package uz.aut.pmc.config;
-
-import uz.aut.pmc.model.SecurityDepartment;
 import uz.aut.pmc.model.Transport;
 
 import java.util.ArrayList;
@@ -19,8 +17,9 @@ public class AppConfig {
     public static final float MIN_TRAINING_HOURS = 200;
     public static final double HIGH_FUEL_CONSUMPTION = 200;
     public static final int MIN_VEHICLES_HEAVY_USAGE = 10;
-
     public static final int MIN_MISSIONS_EXPERIENCED = 100;
+    public static final String BACKGROUND_COLOR = "#2c3e50";
+    public static final String BTN_STYLE = "-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-weight: bold;";
 
 
     public List<Transport> loadTransports() {
@@ -32,9 +31,5 @@ public class AppConfig {
         transports.add(new Transport("Boat", 80));
         transports.add(new Transport("Truck", 100));
         return transports;
-    }
-
-    public SecurityDepartment loadDepartment() {
-        return new SecurityDepartment();
     }
 }
